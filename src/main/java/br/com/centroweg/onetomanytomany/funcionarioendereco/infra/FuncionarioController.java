@@ -2,6 +2,8 @@ package br.com.centroweg.onetomanytomany.funcionarioendereco.infra;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,22 +25,22 @@ public class FuncionarioController {
     private final FuncionarioService service;
 
     @GetMapping
-    public List<FuncionarioResponseDTO> findAll(){
-        return service.findAll();
+    public ResponseEntity<List<FuncionarioResponseDTO>> findAll(){
+        return ResponseEntity.ok(service.findAll());
     }
 
     @GetMapping("/{id}")
-    public FuncionarioResponseDTO findById(@PathVariable Long id){
-        return service.findById(id);
+    public ResponseEntity<FuncionarioResponseDTO> findById(@PathVariable Long id){
+        return ResponseEntity.ok(service.findById(id));
     }
 
     @PostMapping
-    public FuncionarioResponseDTO save(@RequestBody @Valid FuncionarioRequestDTO dto){
-        return service.save(dto);
+    public ResponseEntity<FuncionarioResponseDTO> save(@RequestBody @Valid FuncionarioRequestDTO dto){
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.save(dto));
     }
 
     @PutMapping("/{id}")
-    public FuncionarioResponseDTO update(@RequestBody @Valid FuncionarioRequestDTO dto, @PathVariable Long id){
-        return service.update(dto, id);
+    public ResponseEntity<FuncionarioResponseDTO> update(@RequestBody @Valid FuncionarioRequestDTO dto, @PathVariable Long id){
+        return ResponseEntity.ok(service.update(dto, id));
     }
 }

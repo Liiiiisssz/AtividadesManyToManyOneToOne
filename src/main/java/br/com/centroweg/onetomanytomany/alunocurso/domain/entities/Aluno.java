@@ -26,7 +26,7 @@ public class Aluno {
 
     private String nome;
 
-    @ManyToMany
+    @ManyToMany(mappedBy = "alunos")
     @Builder.Default
     private List<Curso> cursos = new ArrayList<>();
 }

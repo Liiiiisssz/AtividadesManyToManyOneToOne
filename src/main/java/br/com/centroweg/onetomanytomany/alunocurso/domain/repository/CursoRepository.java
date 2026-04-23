@@ -7,5 +7,5 @@ import br.com.centroweg.onetomanytomany.alunocurso.domain.entities.Curso;
 
 @Repository
 public interface CursoRepository extends JpaRepository<Curso, Long> {
-
+    boolean existsByNome(String nome);
 } 
